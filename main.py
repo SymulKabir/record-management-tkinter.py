@@ -10,6 +10,8 @@ class InitUi:
         y_position = 0
         x_position = root.winfo_screenwidth() - app_width
         self.root.geometry(f"{app_width}x{app_height}+{x_position}+{y_position}")
+        # Background
+        self.root.configure(bg="#e9ecef")
         FormView(self.root)
         
         

@@ -3,30 +3,45 @@ from app.db.connection import db_instance, db
 
 class InsertView:
     def __init__(self, root):
-        self.root = root
+        self.root = root 
         self.input = {
             "id": "",
             "name": "",
             "phone": ""
         }
-
-        # Background
-        self.root.configure(bg="#e9ecef")
-
-        # Card
         self.main_frame = tk.Frame(
             root,
+            bg="#444444", 
+            
+        )
+
+        # self.main_frame.place(
+        #         relx=0.5,
+        #         rely=0.5,
+        #         anchor="center",
+        #         relwidth=1,
+        #         relheight=1
+        #     )
+
+        # Card
+        self.inner_container = tk.Frame(
+            self.main_frame,
             bg="white",
             bd=1,
             relief="solid",
             padx=25,
             pady=20
-        )
-        self.main_frame.pack(padx=20, pady=20)
+        ) 
+        self.inner_container.place(
+                relx=0.5,
+                rely=0.42,
+                anchor="center", 
+            )
+        
 
         # Title
         tk.Label(
-            self.main_frame,
+            self.inner_container,
             text="Insert Contact",
             font=("Segoe UI", 18, "bold"),
             bg="white",
@@ -38,7 +53,7 @@ class InsertView:
         self.phone_entry = self.create_field("Phone", 3)
 
         # Save Button
-        button_frame = tk.Frame(self.main_frame, bg="red")
+        button_frame = tk.Frame(self.inner_container, bg="red")
         button_frame.grid(row=4, column=0, columnspan=2, pady=(5, 0))
         tk.Button(
             button_frame,
@@ -52,7 +67,7 @@ class InsertView:
             padx=15,
             pady=8,
             cursor="hand2",
-            command=self.save
+            command=self.close_modal
         ).grid(row=0, column=0, sticky="w")
 
         tk.Button(
@@ -70,11 +85,11 @@ class InsertView:
             command=self.save
         ).grid(row=0, column=1, sticky="w")
 
-        # self.main_frame.columnconfigure(1, weight=1)
+        # self.inner_container.columnconfigure(1, weight=1)
 
     def create_field(self, label, row):
         tk.Label(
-            self.main_frame,
+            self.inner_container,
             text=label,
             bg="white",
             fg="#495057",
@@ -82,7 +97,7 @@ class InsertView:
         ).grid(row=row, column=0, sticky="e", padx=(0, 15), pady=8)
 
         entry = tk.Entry(
-            self.main_frame,
+            self.inner_container,
             font=("Segoe UI", 11),
             relief="solid",
             bd=1,
@@ -96,9 +111,10 @@ class InsertView:
 
     def handle_input_change(self, event, field):
         widget = event.widget
-        self.input[field] = widget.get()
-        print("widget.get() -->", widget.get())
-        print("self.input -->", self.input)
+        self.input[field] = widget.get() 
+        
+    def close_modal(self):
+         self.main_frame.place_forget()
 
 
     def save(self):
@@ -117,14 +133,21 @@ class InsertView:
             )
 
             db_instance.commit()
+            # student_topple = (input["id"], input["name"], input["phone"])
+            self.root.students.append(("symul", "test", "from"))
+            print("self.root.students ------======>>", self.root.students)
+            
             self.input["id"] = ""
             self.input["name"] = ""
             self.input["phone"] = ""
             self.id_entry.delete(0, tk.END)
             self.name_entry.delete(0, tk.END)
             self.phone_entry.delete(0, tk.END)
+            # self.students.append()
             
             print("Contact saved successfully.")
+
+            self.close_modal()
 
         except Exception as e:
             db_instance.rollback()

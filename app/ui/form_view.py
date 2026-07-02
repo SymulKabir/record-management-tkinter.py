@@ -1,6 +1,7 @@
 import tkinter as tk
 from tkinter import ttk
 from app.ui.insert_view import InsertView
+from app.db.connection import db_instance, db
 
 class FormView:
     def __init__(self, root):
@@ -8,12 +9,17 @@ class FormView:
             "insert_frame": False,
         }
         self.root = root
+        db.execute("SELECT * FROM contacts")
+        self.root.students = db.fetchall() 
         self.title_label = ttk.Label(root, text="Form View", foreground="blue")
         self.title_label.pack(pady=10)
         self.tree_view = ttk.Treeview(root, columns=("ID", "Name", "Phone"), show="headings")
         self.tree_view.heading("ID", text="ID")
         self.tree_view.heading("Name", text="Name")
         self.tree_view.heading("Phone", text="Phone")
+        
+        for id, name, phone in self.root.students:
+            self.tree_view.insert("", "end", values=(id, name, phone))
 
         # self.tree_view.insert("", "end", values=("1", "John Doe", "01881"))
         self.tree_view.pack(padx=50)
@@ -52,12 +58,19 @@ class FormView:
 
 
 
-    def open_insert_window(self): 
-        if self.show.get("insert_frame"):
-            self.insert_view.main_frame.pack_forget()
+    def open_insert_window(self):
+        if self.show["insert_frame"]:
+            self.insert_view.main_frame.place_forget()
         else:
-            self.insert_view.main_frame.pack()
-        self.show["insert_frame"] = not self.show.get("insert_frame")
+            self.insert_view.main_frame.place(
+                relx=0.5,
+                rely=0.5,
+                anchor="center",
+                relwidth=1,
+                relheight=1
+            )
+
+        self.show["insert_frame"] = not self.show["insert_frame"]
     
     def open_update_window(self):
         pass
