@@ -4,7 +4,7 @@ from app.ui.form_view import FormView
 class InitUi:
     def __init__(self, root):
         self.root = root
-        self.root.title("Hello")
+        self.root.title("Student Management System")
         app_height = 700
         app_width = 600
         y_position = 0
